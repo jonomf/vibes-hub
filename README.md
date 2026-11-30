@@ -20,6 +20,20 @@ Add it to the `android` list in [`vibes.json`](vibes.json):
 
 Its card shows a little phone with the emoji on it and links to the repo's latest release, where the APK is. Private repos are fine: the card hides the code link, and the release link only works for you while you're signed in to GitHub. Optional fields: `image` (a real screenshot URL), `tags`, `featured`.
 
+## Info-only tiles (projects you don't want to share)
+
+Add `"share": false` to a project (in `projects`, `android` or `extra`). Its tile shows the title, emoji and description, but no link to the page, release or code, and no automatic screenshot. For something that isn't a Pages repo, put it in `extra`:
+
+```json
+{ "id": "tv-remote", "title": "TV Remote", "emoji": "📺", "kind": "web", "share": false, "description": "…" }
+```
+
+## Screenshots, GIFs and videos
+
+Drop a file named after the project into `site/media/` (on GitHub: open the folder → **Add file → Upload files**). For example `site/media/momma-widget.gif` or `site/media/tv-remote.mp4`. It becomes the card's cover on the next build, and replaces the auto screenshot. GIF, MP4/WebM (smaller than GIFs for screen recordings), PNG, JPG and WebP all work. On info-only tiles, clicking the cover enlarges it.
+
+The file name is the repo name (or the `id` for `extra` entries).
+
 ## Tweaking things: `vibes.json`
 
 Edit [`vibes.json`](vibes.json) right on GitHub (pencil icon) to customize:

@@ -2,10 +2,12 @@
   "owner": "jonomf",
   "title": "vibes hub",
   "tagline": "Things I've vibe coded. Click one and poke at it.",
-  "_how_it_works": "Every public repo of yours with GitHub Pages turned on shows up here automatically. Android apps are listed below under \"android\" (by repo name); their cards link to the latest release. Use the other settings to hide repos, override titles/descriptions/emoji, feature favorites, or add pages that live somewhere else.",
+  "_how_it_works": "Every public repo of yours with GitHub Pages turned on shows up here automatically. Android apps are listed under \"android\" (by repo name); their cards link to the latest release. Add \"share\": false to any project to show an info-only tile (no links, no auto screenshot). Drop a screenshot, GIF or MP4 named after the project into site/media/ (e.g. site/media/momma-widget.gif) and it becomes the card's cover.",
   "require_topic": null,
   "exclude": [
-    "vibes-hub", "word-match", "resta-fichas"
+    "vibes-hub",
+    "word-match",
+    "resta-fichas"
   ],
   "projects": {
     "time-chess": {
@@ -21,6 +23,12 @@
     "auto-rts-vibes": {
       "title": "Auto RTS",
       "emoji": "⚔️"
+    },
+    "momma-dash-site": {
+      "title": "Momma Dash",
+      "emoji": "🏡",
+      "share": false,
+      "description": "A personal dashboard for my mom: her agenda, a photo board, her books and library holds, in big friendly type."
     }
   },
   "android": [
@@ -42,7 +50,23 @@
       "title": "Repos Widget",
       "emoji": "🐙",
       "description": "My GitHub repos at a glance: latest CI run and commit, plus update chips for installed apps."
+    },
+    {
+      "repo": "momma-widget",
+      "title": "Momma Log",
+      "emoji": "📝",
+      "share": false,
+      "description": "A home-screen widget and pop-up panel for logging my mom's day into a shared Google Sheet with a couple of taps."
     }
   ],
-  "extra": []
+  "extra": [
+    {
+      "id": "tv-remote",
+      "title": "TV Remote",
+      "emoji": "📺",
+      "kind": "web",
+      "share": false,
+      "description": "A big-button iPad remote for my mom: switch between games and play/pause on the laptop that's plugged into the TV."
+    }
+  ]
 }

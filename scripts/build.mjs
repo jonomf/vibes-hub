@@ -3,7 +3,7 @@
 //   node scripts/build.mjs
 // For offline testing: VIBES_FAKE_REPOS=path/to/repos.json node scripts/build.mjs
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 
 const root = new URL("..", import.meta.url);
 const config = JSON.parse(await readFile(new URL("vibes.json", root), "utf8"));
@@ -78,6 +78,7 @@ for (const r of repos) {
     kind: "web",
     emoji: o.emoji || null,
     image: o.image || null,
+    shared: o.share !== false,
     featured: !!o.featured,
     created: r.created_at,
     updated: r.pushed_at,
@@ -105,6 +106,7 @@ for (const a of config.android || []) {
     private: isPrivate,
     emoji: a.emoji || "📱",
     image: a.image || null,
+    shared: a.share !== false,
     featured: !!a.featured,
     created: r?.created_at || a.date || null,
     updated: r?.pushed_at || a.date || null,
@@ -112,7 +114,7 @@ for (const a of config.android || []) {
 }
 
 for (const e of config.extra || []) {
-  if (!e.url) continue;
+  if (!e.url && e.share !== false) continue;
   const id = e.id || e.title?.toLowerCase().replace(/\W+/g, "-") || e.url;
   projects.push({
     id,
@@ -124,11 +126,33 @@ for (const e of config.extra || []) {
     kind: e.kind || "web",
     emoji: e.emoji || null,
     image: e.image || null,
+    shared: e.share !== false,
     featured: !!e.featured,
     created: e.date || null,
     updated: e.date || null,
   });
 }
+
+// Not-shared projects: a tile with info only. No links, and never an automatic screenshot.
+for (const p of projects) {
+  if (p.shared) continue;
+  p.url = null;
+  p.repoUrl = null;
+}
+
+// Screenshots/GIFs/videos dropped in site/media/ named after the project (e.g. media/momma-widget.gif)
+// become the card's cover automatically.
+let mediaFiles = [];
+try { mediaFiles = await readdir(new URL("site/media/", root)); } catch {}
+const mediaRank = [".mp4", ".webm", ".gif", ".webp", ".png", ".jpg", ".jpeg"];
+for (const p of projects) {
+  if (p.image) continue;
+  const match = mediaFiles
+    .filter((f) => f.slice(0, f.lastIndexOf(".")).toLowerCase() === p.id.toLowerCase())
+    .sort((a, b) => mediaRank.indexOf(ext(a)) - mediaRank.indexOf(ext(b)))[0];
+  if (match) p.image = `media/${match}`;
+}
+function ext(f) { return f.slice(f.lastIndexOf(".")).toLowerCase(); }
 
 projects.sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
 
@@ -142,4 +166,4 @@ await writeFile(
   )
 );
 console.log(`Found ${projects.length} project(s):`);
-for (const p of projects) console.log(`  • ${p.title} → ${p.url}`);
+for (const p of projects) console.log(`  • ${p.title} → ${p.shared ? p.url : "(not shared)"}${p.image ? `  [${p.image}]` : ""}`);

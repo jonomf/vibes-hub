@@ -105,15 +105,38 @@ function card(p, i) {
     el.querySelector(".play").textContent = "get apk ↗";
   }
 
+  const shared = p.shared !== false && !!p.url;
+  if (!shared) el.classList.add("unshared");
+
   const cover = el.querySelector(".cover");
-  cover.href = p.url;
-  cover.setAttribute("aria-label", `Open ${p.title}`);
-  const img = el.querySelector("img");
+  let img = el.querySelector("img");
   const src = p.image || p.thumb;
+  if (src && /\.(mp4|webm)(\?|$)/i.test(src)) {
+    const v = document.createElement("video");
+    Object.assign(v, { src, muted: true, loop: true, autoplay: true, playsInline: true });
+    v.setAttribute("muted", "");
+    img.replaceWith(v);
+    img = v;
+  } else if (src) img.src = src;
   if (src) {
-    img.src = src;
     cover.classList.add("has-img");
     img.onerror = () => { img.removeAttribute("src"); cover.classList.remove("has-img"); fillEmoji(); };
+  }
+
+  if (shared) {
+    cover.href = p.url;
+    cover.setAttribute("aria-label", `Open ${p.title}`);
+  } else {
+    // Info-only tile: no links. If it has a screenshot/GIF, clicking enlarges it.
+    el.querySelector(".play").textContent = src ? "enlarge ⤢" : "";
+    if (src) {
+      cover.href = "#";
+      cover.setAttribute("aria-label", `Enlarge preview of ${p.title}`);
+      cover.addEventListener("click", (e) => { e.preventDefault(); openLightbox(src, p.title); });
+    } else {
+      cover.removeAttribute("href");
+      el.querySelector(".play").remove();
+    }
   }
   const emoji = el.querySelector(".emoji");
   function fillEmoji() {
@@ -133,10 +156,10 @@ function card(p, i) {
 
   const title = el.querySelector(".title");
   title.textContent = p.title;
-  title.href = p.url;
+  if (shared) title.href = p.url;
   el.querySelector(".desc").textContent = p.description || "";
   el.querySelector(".when").textContent =
-    [isApp ? "android" : null, p.private ? "private repo" : null, p.updated ? `touched ${ago(p.updated)}` : null]
+    [isApp ? "android" : null, !shared ? "🔒 not shared" : p.private ? "private repo" : null, p.updated ? `touched ${ago(p.updated)}` : null]
       .filter(Boolean).join(" · ");
   const code = el.querySelector(".code");
   if (p.repoUrl) code.href = p.repoUrl; else code.remove();
@@ -148,6 +171,24 @@ function card(p, i) {
     ul.append(li);
   }
   return el;
+}
+
+function openLightbox(src, title) {
+  let dlg = $("#lightbox");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "lightbox";
+    dlg.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => dlg.replaceChildren());
+    document.body.append(dlg);
+  }
+  const isVideo = /\.(mp4|webm)(\?|$)/i.test(src);
+  const m = document.createElement(isVideo ? "video" : "img");
+  m.src = src;
+  if (isVideo) Object.assign(m, { muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+  else m.alt = title;
+  dlg.replaceChildren(m);
+  dlg.showModal();
 }
 
 function hue(s) {

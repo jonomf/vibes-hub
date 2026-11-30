@@ -22,7 +22,7 @@ const context = await browser.newContext({
 });
 
 for (const p of data.projects) {
-  if (p.image) continue;
+  if (p.image || !p.shared || !p.url) continue;
   const page = await context.newPage();
   try {
     const res = await page.goto(p.url, { waitUntil: "load", timeout: 30000 });
