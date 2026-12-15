@@ -64,6 +64,12 @@
       "description": "My GitHub repos at a glance: latest CI run and commit, plus update chips for installed apps."
     },
     {
+      "repo": "flick-widget",
+      "title": "Flick",
+      "emoji": "🎯",
+      "description": "A marking-menu widget, like Maya's: tap it, then flick in a direction to pick an action. Zigzag to go several folders deep in one stroke."
+    },
+    {
       "repo": "momma-widget",
       "title": "Momma Log",
       "emoji": "📝",
