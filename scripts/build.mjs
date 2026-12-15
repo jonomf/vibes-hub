@@ -79,6 +79,7 @@ for (const r of repos) {
     emoji: o.emoji || null,
     image: o.image || null,
     shared: o.share !== false,
+    section: o.section || null,
     featured: !!o.featured,
     created: r.created_at,
     updated: r.pushed_at,
@@ -107,6 +108,7 @@ for (const a of config.android || []) {
     emoji: a.emoji || "📱",
     image: a.image || null,
     shared: a.share !== false,
+    section: a.section || null,
     featured: !!a.featured,
     created: r?.created_at || a.date || null,
     updated: r?.pushed_at || a.date || null,
@@ -116,6 +118,7 @@ for (const a of config.android || []) {
 for (const e of config.extra || []) {
   if (!e.url && e.share !== false) continue;
   const id = e.id || e.title?.toLowerCase().replace(/\W+/g, "-") || e.url;
+  if (projects.some((p) => p.id === id)) continue; // already found as a repo
   projects.push({
     id,
     title: e.title || id,
@@ -127,6 +130,7 @@ for (const e of config.extra || []) {
     emoji: e.emoji || null,
     image: e.image || null,
     shared: e.share !== false,
+    section: e.section || null,
     featured: !!e.featured,
     created: e.date || null,
     updated: e.date || null,

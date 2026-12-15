@@ -28,6 +28,10 @@ Add `"share": false` to a project (in `projects`, `android` or `extra`). Its til
 { "id": "tv-remote", "title": "TV Remote", "emoji": "📺", "kind": "web", "share": false, "description": "…" }
 ```
 
+## Sections at the bottom
+
+Add `"section": "🏡 For Mom"` (any name) to a project and it goes into its own section after the web and Android ones in the "all" view. With the web/android filters it always sorts to the end.
+
 ## Screenshots, GIFs and videos
 
 Drop a file named after the project into `site/media/` (on GitHub: open the folder → **Add file → Upload files**). For example `site/media/momma-widget.gif` or `site/media/tv-remote.mp4`. It becomes the card's cover on the next build, and replaces the auto screenshot. GIF, MP4/WebM (smaller than GIFs for screen recordings), PNG, JPG and WebP all work. On info-only tiles, clicking the cover enlarges it.

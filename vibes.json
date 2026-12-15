@@ -2,7 +2,7 @@
   "owner": "jonomf",
   "title": "vibes hub",
   "tagline": "Things I've vibe coded. Click one and poke at it.",
-  "_how_it_works": "Every public repo of yours with GitHub Pages turned on shows up here automatically. Android apps are listed under \"android\" (by repo name); their cards link to the latest release. Add \"share\": false to any project to show an info-only tile (no links, no auto screenshot). Drop a screenshot, GIF or MP4 named after the project into site/media/ (e.g. site/media/momma-widget.gif) and it becomes the card's cover.",
+  "_how_it_works": "Every public repo of yours with GitHub Pages turned on shows up here automatically. Android apps are listed under \"android\" (by repo name); their cards link to the latest release. Add \"share\": false to any project to show an info-only tile (no links, no auto screenshot). Drop a screenshot, GIF or MP4 named after the project into site/media/ (e.g. site/media/momma-widget.gif) and it becomes the card's cover. Add \"section\": \"Some Name\" to put a project in its own section at the bottom of the gallery (used for \"For Mom\").",
   "require_topic": null,
   "exclude": [
     "vibes-hub",
@@ -28,7 +28,19 @@
       "title": "Momma Dash",
       "emoji": "🏡",
       "share": false,
-      "description": "A personal dashboard for my mom: her agenda, a photo board, her books and library holds, in big friendly type."
+      "description": "A personal dashboard for my mom: her agenda, a photo board, her books and library holds, in big friendly type.",
+      "section": "🏡 For Mom"
+    },
+    "sc2-ar-viewer": {
+      "title": "StarCraft 2 AR Viewer",
+      "emoji": "👾"
+    },
+    "tv-remote": {
+      "title": "TV Remote",
+      "emoji": "📺",
+      "share": false,
+      "section": "🏡 For Mom",
+      "description": "A big-button iPad remote for my mom: switch between games and play/pause on the laptop that's plugged into the TV."
     }
   },
   "android": [
@@ -56,7 +68,8 @@
       "title": "Momma Log",
       "emoji": "📝",
       "share": false,
-      "description": "A home-screen widget and pop-up panel for logging my mom's day into a shared Google Sheet with a couple of taps."
+      "description": "A home-screen widget and pop-up panel for logging my mom's day into a shared Google Sheet with a couple of taps.",
+      "section": "🏡 For Mom"
     }
   ],
   "extra": [
@@ -66,7 +79,8 @@
       "emoji": "📺",
       "kind": "web",
       "share": false,
-      "description": "A big-button iPad remote for my mom: switch between games and play/pause on the laptop that's plugged into the TV."
+      "description": "A big-button iPad remote for my mom: switch between games and play/pause on the laptop that's plugged into the TV.",
+      "section": "🏡 For Mom"
     }
   ]
 }

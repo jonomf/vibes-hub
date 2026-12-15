@@ -60,6 +60,8 @@ function render() {
     return [p.title, p.description, p.id, ...(p.topics || [])].join(" ").toLowerCase().includes(state.q);
   });
   list.sort((a, b) => {
+    // Projects in a custom section (e.g. "For Mom") always go to the back.
+    if (!!a.section !== !!b.section) return a.section ? 1 : -1;
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
     if (state.sort === "title") return a.title.localeCompare(b.title);
     return (b[state.sort] || "").localeCompare(a[state.sort] || "");
@@ -68,10 +70,12 @@ function render() {
   $("#count").textContent = `${all.length} project${all.length === 1 ? "" : "s"}`;
   $("#empty").hidden = list.length > 0;
 
-  // In "all" (no kind picked), show each kind in its own section.
+  // In "all" (no kind picked), show each kind in its own section,
+  // then any custom sections (e.g. "For Mom") at the very bottom.
+  const groupOf = (p) => (p.section ? `section:${p.section}` : p.kind || "web");
   const order = ["web", "android"];
-  const groups = [...new Set([...order, ...list.map((p) => p.kind || "web")])]
-    .map((k) => [k, list.filter((p) => (p.kind || "web") === k)])
+  const groups = [...new Set([...order, ...list.filter((p) => !p.section).map(groupOf), ...list.filter((p) => p.section).map(groupOf)])]
+    .map((k) => [k, list.filter((p) => groupOf(p) === k)])
     .filter(([, items]) => items.length);
   const sectioned = !state.kind && groups.length > 1;
   const groupTitle = { web: "🌐 In the browser", android: "📱 Android widgets" };
@@ -83,7 +87,7 @@ function render() {
       const h = document.createElement("h2");
       h.className = "group-head";
       h.innerHTML = `<span></span><small>${items.length}</small>`;
-      h.firstChild.textContent = groupTitle[k] || k;
+      h.firstChild.textContent = groupTitle[k] || k.replace(/^section:/, "");
       sec.append(h);
     }
     const g = document.createElement("div");
